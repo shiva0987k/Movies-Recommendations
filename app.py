@@ -150,7 +150,7 @@ def search_movies():
 
 
    query = request.args.get("q",
-    "").strip()
+    "").strip( )
 
 
     if not query:
