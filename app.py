@@ -149,27 +149,13 @@ def search_movies():
         }), 503
 
 
-   query = request.args.get("q",
-    "").strip( )
-
+   query = request.args.get("q", "").strip()
 
     if not query:
-
         return jsonify([])
 
-
-    limit =
-        request.args.get(
-            "limit",
-            10,
-            type=int
-        )
-
-    limit =
-        max(
-            1,
-            min(limit, 50)
-        )
+    limit = request.args.get("limit", 10, type=int)
+    limit = max(1, min(limit, 50))
 
 
     try:
