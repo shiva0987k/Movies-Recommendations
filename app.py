@@ -180,33 +180,13 @@ def search_movies():
     methods=["GET"]
 )
 def get_featured():
-
-    if (
-        recommender is None or
-        not recommender.is_initialized
-    ):
-
+    if recommender is None or not recommender.is_initialized:
         return jsonify({
-
-            "error":
-                "Recommendation model is not ready."
-
+            "error": "Recommendation model is not ready."
         }), 503
 
-
-    limit =
-        request.args.get(
-            "limit",
-            8,
-            type=int
-        )
-
-    limit =
-        max(
-            1,
-            min(limit, 20)
-        )
-
+    limit = request.args.get("limit", 8, type=int)
+    limit = max(1, min(limit, 20))
 
     try:
 
