@@ -135,21 +135,12 @@ def health():
     methods=["GET"]
 )
 def search_movies():
-
-    if (
-        recommender is None or
-        not recommender.is_initialized
-    ):
-
+    if recommender is None or not recommender.is_initialized:
         return jsonify({
-
-            "error":
-                "Recommendation model is not ready."
-
+            "error": "Recommendation model is not ready."
         }), 503
 
-
-query = request.args.get("q", "").strip()
+    query = request.args.get("q", "").strip()
 
     if not query:
         return jsonify([])
@@ -157,13 +148,10 @@ query = request.args.get("q", "").strip()
     limit = request.args.get("limit", 10, type=int)
     limit = max(1, min(limit, 50))
 
-
     try:
-
-        results =
-            recommender.search_movies(
-                query,
-                limit=limit
+        results = recommender.search_movies(
+            query,
+            limit=limit
             )
 
         return jsonify(results)
