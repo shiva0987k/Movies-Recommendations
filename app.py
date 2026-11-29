@@ -152,29 +152,14 @@ def search_movies():
         results = recommender.search_movies(
             query,
             limit=limit
-            )
-
+        )
         return jsonify(results)
 
-    except Exception as error:
-
-        logger.exception(
-            "Search error: %s",
-            error
-        )
-
+    except Exception as e:
+        app.logger.error(f"Search failed: {e}")
         return jsonify({
-
-            "error":
-                "Failed to perform search"
-
+            "error": "Failed to search movies"
         }), 500
-
-
-# ============================================================
-# FEATURED
-# ============================================================
-
 @app.route(
     "/api/featured",
     methods=["GET"]
