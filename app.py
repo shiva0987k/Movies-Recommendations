@@ -300,14 +300,10 @@ def external_recommend():
 
     limit = max(1, min(limit, 20))
 
-
     try:
-
-       result = recommender.recommend_for_external(movie_data, top_n=limit)
-            )
+        result = recommender.recommend_for_external(movie_data, top_n=limit)
 
         return jsonify(result)
-
 
     except Exception as error:
 
