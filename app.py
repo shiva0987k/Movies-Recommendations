@@ -175,10 +175,7 @@ def get_featured():
 
     try:
 
-        results =
-            recommender.get_featured_movies(
-                limit=limit
-            )
+        results = recommender.get_featured_movies(limit=limit)
 
         return jsonify(results)
 
