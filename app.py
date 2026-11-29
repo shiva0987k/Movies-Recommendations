@@ -226,11 +226,7 @@ def recommend():
 
     limit = request.args.get("limit", 8, type=int)
 
-    limit =
-        max(
-            1,
-            min(limit, 20)
-        )
+    limit = max(1, min(limit, 20))
 
 
     try:
