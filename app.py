@@ -298,19 +298,12 @@ def external_recommend():
 
     limit = request.args.get("limit", 8, type=int)
 
-    limit =
-        max(
-            1,
-            min(limit, 20)
-        )
+    limit = max(1, min(limit, 20))
 
 
     try:
 
-        result =
-            recommender.recommend_for_external(
-                movie_data,
-                top_n=limit
+       result = recommender.recommend_for_external(movie_data, top_n=limit)
             )
 
         return jsonify(result)
