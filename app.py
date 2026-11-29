@@ -231,12 +231,7 @@ def recommend():
 
     try:
 
-        result =
-            recommender.recommend(
-                movie_title,
-                top_n=limit
-            )
-
+        result = recommender.recommend(movie_title, top_n=limit)
         return jsonify(result)
 
 
