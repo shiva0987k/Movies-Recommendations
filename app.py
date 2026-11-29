@@ -217,29 +217,14 @@ def recommend():
         }), 503
 
 
-    movie_title =
-        request.args.get(
-            "movie",
-            ""
-        ).strip()
-
+    movie_title = request.args.get("movie", "").strip()
 
     if not movie_title:
-
         return jsonify({
-
-            "error":
-                "Missing required query parameter: movie"
-
+            "error": "Missing required query parameter: movie"
         }), 400
 
-
-    limit =
-        request.args.get(
-            "limit",
-            8,
-            type=int
-        )
+    limit = request.args.get("limit", 8, type=int)
 
     limit =
         max(
