@@ -283,10 +283,7 @@ def external_recommend():
         }), 503
 
 
-    movie_data =
-        request.get_json(
-            silent=True
-        ) or {}
+    movie_data = request.get_json(silent=True) or {}
 
 
     if not movie_data.get("title"):
@@ -299,12 +296,7 @@ def external_recommend():
         }), 400
 
 
-    limit =
-        request.args.get(
-            "limit",
-            8,
-            type=int
-        )
+    limit = request.args.get("limit", 8, type=int)
 
     limit =
         max(
